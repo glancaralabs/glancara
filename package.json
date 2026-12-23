@@ -1,0 +1,22 @@
+{
+  "name": "glancara",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node server/setup.js",
+    "start": "node server/index.js",
+    "test": "node --test test/core.test.js test/http.test.js",
+    "qa": "node qa/run.js"
+  },
+  "engines": { "node": ">=20.12" },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.0.0",
+    "@noble/curves": "^1.9.0",
+    "@noble/hashes": "^1.8.0",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

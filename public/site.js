@@ -67,21 +67,37 @@ export function revealRows(nodes) {
   gsap.fromTo(nodes, { x: -36, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.05, clearProps: 'transform,opacity' });
 }
 
-// Anything already on screen plays once. Anything below is tied to the scroll and runs backwards too.
-function motion() {
+// Anything already on screen plays immediately (alive in first second).
+// Anything below is tied to the scroll and runs backwards too.
+function openingSmear() {
   if (reduced.matches) return;
   const onScreen = (n) => n.getBoundingClientRect().top < innerHeight * 0.97;
+  const heads = $$('[data-smear], .stage-copy h1').filter(onScreen);
+  if (heads.length) {
+    heads.forEach((n) => { n.classList.add('smear'); n.dataset.smeared = '1'; });
+    smearIn(heads);
+  }
+  const rows = $$('.stage-copy > p, .stage-copy .row, .consents .tick, .rails article, .facts > div, .official-row, .now dl > div, .docs article > :is(h2, p, pre), .api > div, .intake form > :not(.go), .doors p, .verify > p, .rehearsal > p, .split p, .official > p, .purse > *, .foot > *').filter(onScreen);
+  rows.forEach((node, i) => {
+    node.dataset.smeared = '1';
+    const from = { x: -34 - 26 * Math.abs(Math.sin(i * 1.1)), opacity: 0 };
+    gsap.fromTo(node, from, { x: 0, opacity: 1, duration: 0.7, delay: 0.06 + (i % 8) * 0.04, ease: 'power3.out', clearProps: 'transform,opacity' });
+  });
+}
+
+function motion() {
+  if (reduced.matches) return;
   const heads = $$('[data-smear], .stage-copy h1');
   for (const node of heads) {
-    if (onScreen(node)) smearIn(node);
-    else gsap.fromTo(node, { '--s': 1.9, x: -90, opacity: 0 }, { '--s': 0, x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: node, start: 'top 100%', end: 'clamp(top 66%)', scrub: true } });
+    if (node.dataset.smeared) continue;
+    gsap.fromTo(node, { '--s': 1.9, x: -90, opacity: 0 }, { '--s': 0, x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: node, start: 'top 100%', end: 'clamp(top 66%)', scrub: true } });
   }
   const rows = $$('.consents .tick, .rails article, .facts > div, .official-row, .now dl > div, .docs article > :is(h2, p, pre), .api > div, .intake form > :not(.go), .doors p, .verify > p, .rehearsal > p, .split p, .official > p, .purse > *, .foot > *');
   rows.forEach((node, i) => {
+    if (node.dataset.smeared) return;
     // Neighbours travel different distances, so a list arrives as a wave and not as a block.
     const from = { x: -34 - 26 * Math.abs(Math.sin(i * 1.1)), opacity: 0 };
-    if (onScreen(node)) gsap.fromTo(node, from, { x: 0, opacity: 1, duration: 0.7, delay: 0.1 + (i % 8) * 0.05, ease: 'power3.out', clearProps: 'transform,opacity' });
-    else gsap.fromTo(node, from, { x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: node, start: 'top 101%', end: 'clamp(top 78%)', scrub: true } });
+    gsap.fromTo(node, from, { x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: node, start: 'top 101%', end: 'clamp(top 78%)', scrub: true } });
   });
 
   // Fast scrolling pulls a trail out of every heading in view.
@@ -402,6 +418,142 @@ function wallet() {
   document.addEventListener('glancara:language', paint);
 }
 
+// ---------- smooth wheel scroll (never hijacks keyboard, anchors, touch, or dialogs) ----------
+
+function smoothScroll() {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  if (reduced.matches || !fine.matches) return;
+  document.documentElement.dataset.smooth = '1';
+  let current = scrollY;
+  let target = scrollY;
+  let active = false;
+  let lastWritten = scrollY;
+
+  const canScrollInner = (node) => {
+    for (let n = node; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      if (n.tagName === 'DIALOG') return true;
+      const st = getComputedStyle(n);
+      if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && n.scrollHeight > n.clientHeight + 2) return true;
+    }
+    return false;
+  };
+  const cancel = () => { active = false; current = target = scrollY; };
+
+  addEventListener('wheel', (e) => {
+    if (reduced.matches || !fine.matches || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    if (document.body.classList.contains('menu-open') || document.querySelector('dialog[open]')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (canScrollInner(e.target)) return;
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    if (max <= 0) return;
+    let delta = e.deltaY;
+    if (e.deltaMode === 1) delta *= 32;
+    else if (e.deltaMode === 2) delta *= innerHeight * 0.85;
+    if (!active) { current = scrollY; target = scrollY; lastWritten = scrollY; }
+    target = Math.max(0, Math.min(max, target + delta));
+    active = true;
+    e.preventDefault();
+  }, { passive: false });
+
+  addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) cancel();
+  }, { passive: true });
+  addEventListener('pointerdown', cancel, { passive: true });
+  addEventListener('hashchange', cancel, { passive: true });
+  addEventListener('resize', cancel, { passive: true });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) cancel(); }, { passive: true });
+
+  gsap.ticker.add((_, delta) => {
+    if (!active) return;
+    if (Math.abs(scrollY - lastWritten) > 8) { cancel(); return; }
+    const dt = Math.min(delta, 50) / 1000;
+    const k = 1 - Math.exp(-dt * 11);
+    current += (target - current) * k;
+    if (Math.abs(target - current) < 0.45) {
+      lastWritten = target;
+      window.scrollTo(0, target);
+      active = false;
+    } else {
+      lastWritten = current;
+      window.scrollTo(0, current);
+    }
+  });
+}
+
+// ---------- round glance aperture cursor (desktop fine pointer only) ----------
+
+function glanceCursor() {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  if (reduced.matches || !fine.matches) return;
+  const wrap = el('div', { class: 'g-cursor', 'aria-hidden': 'true' },
+    el('span', { class: 'g-cursor-ghost' }),
+    el('span', { class: 'g-cursor-ring' }),
+    el('span', { class: 'g-cursor-dot' }),
+  );
+  const [ghost, ring, dot] = wrap.children;
+  document.body.append(wrap);
+
+  let mx = -100, my = -100, rx = -100, ry = -100, gx = -100, gy = -100;
+  let visible = false;
+  const HOT = 'a, button, label, summary, [role="button"], .drop';
+  const TEXT = 'input:not([type=checkbox],[type=radio],[type=file]), textarea, [contenteditable]';
+
+  const classify = (node) => {
+    if (!node || !node.closest) return '';
+    if (node.closest(TEXT)) return 'text';
+    if (node.closest(HOT)) return 'hot';
+    return '';
+  };
+
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    mx = e.clientX;
+    my = e.clientY;
+    if (!visible) {
+      rx = gx = mx;
+      ry = gy = my;
+      visible = true;
+      document.documentElement.classList.add('has-cursor');
+      wrap.classList.add('on');
+    }
+    wrap.dataset.mode = classify(e.target);
+  }, { passive: true });
+
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    wrap.dataset.down = '1';
+  }, { passive: true });
+  addEventListener('pointerup', () => { wrap.dataset.down = '0'; }, { passive: true });
+  document.addEventListener('pointerleave', () => {
+    visible = false;
+    wrap.classList.remove('on');
+  });
+  addEventListener('blur', () => {
+    visible = false;
+    wrap.classList.remove('on');
+  });
+
+  gsap.ticker.add((_, delta) => {
+    if (!visible) return;
+    const dt = Math.min(delta, 50) / 1000;
+    const kr = 1 - Math.exp(-dt * 24);
+    const kg = 1 - Math.exp(-dt * 9);
+    rx += (mx - rx) * kr;
+    ry += (my - ry) * kr;
+    gx += (mx - gx) * kg;
+    gy += (my - gy) * kg;
+    const vx = rx - gx;
+    const vy = ry - gy;
+    const speed = Math.hypot(vx, vy);
+    const angle = Math.atan2(vy, vx);
+    const sx = 1 + Math.min(0.65, speed * 0.025);
+    const sy = 1 / Math.sqrt(sx);
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    ghost.style.transform = `translate3d(${gx}px, ${gy}px, 0) rotate(${angle.toFixed(3)}rad) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+  });
+}
+
 document.addEventListener('glancara:room', (e) => {
   field.dim(e.detail);
   if (e.detail) field.gust(2.2);
@@ -414,6 +566,9 @@ languages();
 copying();
 ask();
 wallet();
+smoothScroll();
+glanceCursor();
+openingSmear();
 // Page scripts build their own triggers first so positions are measured on the final layout.
 document.fonts.ready.then(() => {
   motion();

@@ -53,7 +53,7 @@ const REFUSALS = [
     'Panelists stay anonymous, and there is no paid way around that. You get their words and their seat, never who they are.', '/panel'],
   [/\b(ctr|click[- ]?through|conversions?|more (sales|clicks)|will (it|this|my card).*(sell|convert|work|pump|go viral)|guarantee\w*|predict)\b/i,
     'I can’t promise clicks or sales, and neither can the panel. It shows what fifteen strangers thought they saw, and what you do with that is up to you.', '/docs#promises'],
-  [/\b(casino|gambling|betting|porn|nsfw|adult content|weapons?|guns?|drugs?|seed phrase|guaranteed returns?)\b/i,
+  [/\b(casino|gambling|betting|porn|nsfw|adult content|weapons?|guns?|drugs?|(seed|recovery) phrase|private key|mnemonic|guaranteed returns?)\b/i,
     'That kind of card is not accepted. Cards promising returns, adult content, gambling, weapons, medical claims and anything asking for keys are turned away at intake.', '/docs#refused'],
 ];
 const TOKEN = /\b(ticker|token|contract address|the ca|ca\??$|coin|airdrop|presale|tokenomics|market ?cap|listing date|buy|invest|moon|domain)\b|\bca\b/i;

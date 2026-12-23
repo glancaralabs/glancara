@@ -465,3 +465,60 @@ html[lang="zh-CN"] h1, html[lang="ko"] h1, html[lang="ja"] h1 { letter-spacing: 
   .lang button { filter: none; transform: none; text-shadow: none; }
   .lang::before { display: none; }
 }
+
+/* ---------- glance aperture cursor (desktop fine pointer only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * { cursor: none !important; }
+  html.has-cursor input:not([type=checkbox], [type=radio], [type=file]),
+  html.has-cursor textarea,
+  html.has-cursor [contenteditable] { cursor: text !important; }
+}
+.g-cursor {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity .22s ease;
+}
+.g-cursor.on { opacity: 1; }
+body.looking .g-cursor,
+.g-cursor[data-mode="text"] { opacity: 0 !important; }
+.g-cursor-ring,
+.g-cursor-ghost,
+.g-cursor-dot {
+  position: fixed; top: 0; left: 0; border-radius: 50%;
+  pointer-events: none; will-change: transform;
+}
+.g-cursor-ring {
+  width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border: 1.5px solid rgb(238 240 242 / .78);
+  background: rgb(238 240 242 / .03);
+  transition: width .26s cubic-bezier(.16, 1, .3, 1), height .26s cubic-bezier(.16, 1, .3, 1),
+    margin .26s cubic-bezier(.16, 1, .3, 1), border-color .22s ease, background .22s ease;
+}
+.g-cursor-ghost {
+  width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border: 1px solid rgb(238 240 242 / .24);
+  filter: blur(1px);
+  transition: width .3s ease, height .3s ease, margin .3s ease, border-color .25s ease;
+}
+.g-cursor-dot {
+  width: 4px; height: 4px; margin: -2px 0 0 -2px;
+  background: var(--ink);
+  transition: background .2s ease, transform .2s ease;
+}
+.g-cursor[data-mode="hot"] .g-cursor-ring {
+  width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-color: var(--time);
+  background: rgb(255 210 74 / .09);
+}
+.g-cursor[data-mode="hot"] .g-cursor-ghost {
+  width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-color: rgb(255 210 74 / .28);
+}
+.g-cursor[data-mode="hot"] .g-cursor-dot { background: var(--time); }
+.g-cursor[data-down="1"] .g-cursor-ring {
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-color: var(--time);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .g-cursor { display: none !important; }
+}

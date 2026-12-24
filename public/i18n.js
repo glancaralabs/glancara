@@ -60,8 +60,8 @@ const ZH = {
   'dl.h': '桌面应用', 'dl.p': '离线运行五秒席位、在本地校验卡片文件，并在你的设备上验证 Monday Receipt 哈希链。',
   'dl.win.sub': 'Windows x64 · NSIS 安装包 ({size})', 'dl.win.note': '离线桌面工作台与本地校验器。可在 Windows 10 与 11 上直接安装。', 'dl.win.missing': '此服务器上尚未放置 Windows 安装包。', 'dl.win.cta': '下载安装程序',
   'dl.mac.sub': 'macOS 通用版 · Apple Silicon 与 Intel', 'dl.mac.note': '这里尚未构建 macOS 安装包。请在 macOS 设备上从源码构建。',
-  'dl.linux.sub': 'Linux x64 · AppImage 与 deb', 'dl.linux.note': '这里尚未构建 Linux 安装包。请在 Ubuntu 或 Debian 上从源码构建。',
-  'dl.linux.ready': '离线桌面工作台与本地验证器。可在 Ubuntu 与 Debian 上安装。', 'dl.linux.cta': '下载 deb 安装包', 'dl.linux.ready': '오프라인 데스크탑 벤치와 로컬 검증 도구. Ubuntu와 Debian에 설치할 수 있습니다.', 'dl.linux.cta': 'deb 설치 파일 다운로드', 'dl.linux.ready': 'オフラインのデスクトップベンチとローカル検証ツール。Ubuntu と Debian にインストールできます。', 'dl.linux.cta': 'deb インストーラーをダウンロード', 'dl.unavail': '尚未构建',
+  'dl.linux.sub': 'Linux x64 · AppImage 与 deb', 'dl.linux.sub.ready': 'Linux x64 · deb 安装包 ({size})', 'dl.linux.note': '这里尚未构建 Linux 安装包。请在 Ubuntu 或 Debian 上从源码构建。',
+  'dl.linux.ready': '离线桌面工作台与本地验证器。可在 Ubuntu 与 Debian 上安装。', 'dl.linux.cta': '下载 deb 安装包', 'dl.unavail': '尚未构建',
 };
 const KO = {
   'nav.stage': '무대', 'nav.test': '카드 테스트', 'nav.panel': '자리 앉기', 'nav.receipt': 'Monday Receipt', 'nav.contracts': '컨트랙트', 'nav.download': '데스크톱', 'nav.docs': '문서', 'nav.menu': '메뉴',
@@ -124,8 +124,8 @@ const KO = {
   'dl.h': '데스크톱 앱', 'dl.p': '5초 패널을 오프라인으로 실행하고, 카드 파일을 로컬에서 검증하며, 내 기기에서 Monday Receipt 체인을 확인하세요.',
   'dl.win.sub': 'Windows x64 · NSIS 설치 파일 ({size})', 'dl.win.note': '오프라인 데스크톱 작업대와 로컬 검증기. Windows 10 및 11에 바로 설치할 수 있습니다.', 'dl.win.missing': '이 서버에는 아직 Windows 설치 파일이 없습니다.', 'dl.win.cta': '설치 파일 다운로드',
   'dl.mac.sub': 'macOS 유니버설 · Apple Silicon 및 Intel', 'dl.mac.note': '여기서는 아직 macOS 바이너리가 빌드되지 않았습니다. macOS에서 소스로 직접 빌드해야 합니다.',
-  'dl.linux.sub': 'Linux x64 · AppImage 및 deb', 'dl.linux.note': '여기서는 아직 Linux 바이너리가 빌드되지 않았습니다. Ubuntu 또는 Debian에서 직접 빌드해야 합니다.',
-  'dl.unavail': '아직 빌드되지 않음',
+  'dl.linux.sub': 'Linux x64 · AppImage 및 deb', 'dl.linux.sub.ready': 'Linux x64 · deb 패키지 ({size})', 'dl.linux.note': '여기서는 아직 Linux 바이너리가 빌드되지 않았습니다. Ubuntu 또는 Debian에서 직접 빌드해야 합니다.',
+  'dl.linux.ready': '오프라인 데스크탑 벤치와 로컬 검증 도구. Ubuntu와 Debian에 설치할 수 있습니다.', 'dl.linux.cta': 'deb 설치 파일 다운로드', 'dl.unavail': '아직 빌드되지 않음',
 };
 const JA = {
   'nav.stage': 'ステージ', 'nav.test': 'カードをテスト', 'nav.panel': '席に座る', 'nav.receipt': 'Monday Receipt', 'nav.contracts': 'コントラクト', 'nav.download': 'デスクトップ', 'nav.docs': 'ドキュメント', 'nav.menu': 'メニュー',
@@ -188,8 +188,8 @@ const JA = {
   'dl.h': 'デスクトップアプリ', 'dl.p': '5秒パネルをオフラインで動かし、カードファイルをローカルで検証し、手元の端末で Monday Receipt チェーンを確認できます。',
   'dl.win.sub': 'Windows x64 · NSIS インストーラー ({size})', 'dl.win.note': 'オフラインデスクトップ環境とローカル検証ツール。Windows 10 / 11 にそのままインストールできます。', 'dl.win.missing': 'このサーバーにはまだ Windows インストーラーがありません。', 'dl.win.cta': 'インストーラーをダウンロード',
   'dl.mac.sub': 'macOS ユニバーサル · Apple Silicon / Intel', 'dl.mac.note': 'macOS 版バイナリはまだビルドされていません。macOS 実機でソースからビルドする必要があります。',
-  'dl.linux.sub': 'Linux x64 · AppImage / deb', 'dl.linux.note': 'Linux 版バイナリはまだビルドされていません。Ubuntu または Debian 実機でビルドする必要があります。',
-  'dl.unavail': '未ビルド',
+  'dl.linux.sub': 'Linux x64 · AppImage / deb', 'dl.linux.sub.ready': 'Linux x64 · deb パッケージ ({size})', 'dl.linux.note': 'Linux 版バイナリはまだビルドされていません。Ubuntu または Debian 実機でビルドする必要があります。',
+  'dl.linux.ready': 'オフラインのデスクトップベンチとローカル検証ツール。Ubuntu と Debian にインストールできます。', 'dl.linux.cta': 'deb インストーラーをダウンロード', 'dl.unavail': '未ビルド',
 };
 const DICTS = { zh: ZH, ko: KO, ja: JA };
 export const LANGS = ['en', 'zh', 'ko', 'ja'];

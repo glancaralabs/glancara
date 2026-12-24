@@ -185,9 +185,9 @@ const home = (ctx) => {
       <p class="note" data-t="dl.mac.note">No macOS binary has been built here yet. Build natively on macOS from source.</p>
       <div class="dl-act"><button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button></div>
     </article>
-    <article class="download-card is-off">
+    <article class="download-card ${lin ? 'is-live' : 'is-off'}">
       <div class="dl-top">${GLYPH_LINUX}<h3>Linux</h3></div>
-      <p class="dl-meta" data-t="dl.linux.sub"${lin ? ` data-vals='{"size":"${esc(linSize)}"}'` : ''}>${lin ? `Linux x64 \u00b7 deb package (${esc(linSize)})` : 'Linux x64 \u00b7 AppImage &amp; deb'}</p>
+      <p class="dl-meta" data-t="${lin ? 'dl.linux.sub.ready' : 'dl.linux.sub'}"${lin ? ` data-vals='{"size":"${esc(linSize)}"}'` : ''}>${lin ? `Linux x64 \u00b7 deb package (${esc(linSize)})` : 'Linux x64 \u00b7 AppImage &amp; deb'}</p>
       <p class="note" data-t="${lin ? 'dl.linux.ready' : 'dl.linux.note'}">${lin ? 'Offline desktop bench and local verifier. Ready to install on Ubuntu and Debian.' : 'No Linux binary has been built here yet. Build natively on Ubuntu or Debian.'}</p>
       <div class="dl-act">${lin ? `<a class="go" href="${esc(lin.href)}" download="${esc(lin.filename)}" data-t="dl.linux.cta">Download deb package</a><span class="note dl-bytes" data-t="bytes" data-vals='{"n":"${lin.bytes.toLocaleString('en-US')}"}'>${lin.bytes.toLocaleString('en-US')} bytes</span>` : '<button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button>'}</div>
     </article>

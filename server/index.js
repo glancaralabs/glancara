@@ -43,6 +43,16 @@ export function createApp({ dataDir, env = process.env, now = Date.now, ask } = 
   const ledger = new Ledger(dataDir);
   const core = new Core({ store, ledger, now });
   const assets = loadAssets();
+  const downloadsDir = path.join(root, 'public', 'downloads');
+  const currentDownloads = () => {
+    const pick = (file) => {
+      const fp = path.join(downloadsDir, file);
+      if (!fs.existsSync(fp)) return null;
+      const st = fs.statSync(fp);
+      return st.isFile() ? { filename: file, href: `/downloads/${file}`, bytes: st.size } : null;
+    };
+    return { windows: pick('GLANCARA-0.1.0-win-x64-setup.exe'), macos: null, linux: pick('GLANCARA-0.1.0-linux-x64.deb') };
+  };
   const askBox = ask ?? new Ask({ env, now });
   const admins = new Map();
   const buckets = new Map();
@@ -286,7 +296,22 @@ export function createApp({ dataDir, env = process.env, now = Date.now, ask } = 
     }
 
     if (method !== 'GET') throw new Refusal(405, 'method', 'Not allowed.');
-    const ctx = { v: assets.version, config: core.config, path: p, origin: env.PUBLIC_ORIGIN || '' };
+    const ctx = { v: assets.version, config: core.config, path: p, origin: env.PUBLIC_ORIGIN || '', downloads: currentDownloads() };
+    if (p.startsWith('/downloads/')) {
+      const name = p.slice(11);
+      if (!/^[A-Za-z0-9._-]+$/.test(name)) return html(res, 404, pages.notFound(ctx));
+      const fp = path.join(downloadsDir, name);
+      if (!fs.existsSync(fp)) return html(res, 404, pages.notFound(ctx));
+      const st = fs.statSync(fp);
+      if (!st.isFile()) return html(res, 404, pages.notFound(ctx));
+      const bodyBuf = req.method === 'HEAD' ? Buffer.alloc(0) : fs.readFileSync(fp);
+      return send(res, 200, bodyBuf, {
+        'content-type': 'application/octet-stream',
+        'content-length': String(st.size),
+        'content-disposition': `attachment; filename="${name}"`,
+        'cache-control': 'no-cache',
+      });
+    }
     const knock = /^\/k\/([A-Z0-9]{6})$/.exec(p);
     if (knock) {
       core.knock(sid, knock[1]);

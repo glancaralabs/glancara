@@ -59,5 +59,19 @@ test('gate, admin, official slots and spill check over HTTP', async (t) => {
   assert.deepEqual(demo.read, { what: false, who: false, stuck: true });
   assert.equal((await fetch(`${base}/api/ask`, { method: 'POST', body: 'question=x' })).status, 415);
   assert.equal((await post('/api/nope', {})).status, 404);
+
+  const homeHtml = await (await get('/')).text();
+  assert.match(homeHtml, /href="\/downloads\/GLANCARA-0\.1\.0-win-x64-setup\.exe"/);
+  assert.doesNotMatch(homeHtml, /href="\/downloads\/[^"]*\.(dmg|AppImage)"/i);
+  const dlHead = await fetch(`${base}/downloads/GLANCARA-0.1.0-win-x64-setup.exe`, { method: 'HEAD' });
+  assert.equal(dlHead.status, 200);
+  const diskSize = fs.statSync(new URL('../public/downloads/GLANCARA-0.1.0-win-x64-setup.exe', import.meta.url)).size;
+  assert.equal(Number(dlHead.headers.get('content-length')), diskSize);
+  const dlGet = await get('/downloads/GLANCARA-0.1.0-win-x64-setup.exe');
+  assert.equal(dlGet.status, 200);
+  const dlBuf = Buffer.from(await dlGet.arrayBuffer());
+  assert.equal(dlBuf.length, diskSize);
+  assert.equal((await get('/downloads/..%2Fpackage.json')).status, 404);
+
   assert.equal(core.config.mode, 'DEVELOPMENT');
 });

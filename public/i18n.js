@@ -61,7 +61,7 @@ const ZH = {
   'dl.win.sub': 'Windows x64 · NSIS 安装包 ({size})', 'dl.win.note': '离线桌面工作台与本地校验器。可在 Windows 10 与 11 上直接安装。', 'dl.win.missing': '此服务器上尚未放置 Windows 安装包。', 'dl.win.cta': '下载安装程序',
   'dl.mac.sub': 'macOS 通用版 · Apple Silicon 与 Intel', 'dl.mac.note': '这里尚未构建 macOS 安装包。请在 macOS 设备上从源码构建。',
   'dl.linux.sub': 'Linux x64 · AppImage 与 deb', 'dl.linux.note': '这里尚未构建 Linux 安装包。请在 Ubuntu 或 Debian 上从源码构建。',
-  'dl.unavail': '尚未构建',
+  'dl.linux.ready': '离线桌面工作台与本地验证器。可在 Ubuntu 与 Debian 上安装。', 'dl.linux.cta': '下载 deb 安装包', 'dl.linux.ready': '오프라인 데스크탑 벤치와 로컬 검증 도구. Ubuntu와 Debian에 설치할 수 있습니다.', 'dl.linux.cta': 'deb 설치 파일 다운로드', 'dl.linux.ready': 'オフラインのデスクトップベンチとローカル検証ツール。Ubuntu と Debian にインストールできます。', 'dl.linux.cta': 'deb インストーラーをダウンロード', 'dl.unavail': '尚未构建',
 };
 const KO = {
   'nav.stage': '무대', 'nav.test': '카드 테스트', 'nav.panel': '자리 앉기', 'nav.receipt': 'Monday Receipt', 'nav.contracts': '컨트랙트', 'nav.download': '데스크톱', 'nav.docs': '문서', 'nav.menu': '메뉴',

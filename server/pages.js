@@ -99,6 +99,8 @@ const answerForm = (prefix) => `<form class="recall" data-recall hidden>
 const home = (ctx) => {
   const win = ctx.downloads?.windows;
   const winSize = win ? mib(win.bytes) : '';
+  const lin = ctx.downloads?.linux;
+  const linSize = lin ? mib(lin.bytes) : '';
   return shell(ctx, {
   title: 'GLANCARA: what strangers see in five seconds',
   desc: 'Put a launch card in front of fifteen stranger seats for five seconds each, then read what the panelists who took those seats think they saw, before you publish.',
@@ -185,9 +187,9 @@ const home = (ctx) => {
     </article>
     <article class="download-card is-off">
       <div class="dl-top">${GLYPH_LINUX}<h3>Linux</h3></div>
-      <p class="dl-meta" data-t="dl.linux.sub">Linux x64 · AppImage &amp; deb</p>
-      <p class="note" data-t="dl.linux.note">No Linux binary has been built here yet. Build natively on Ubuntu or Debian.</p>
-      <div class="dl-act"><button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button></div>
+      <p class="dl-meta" data-t="dl.linux.sub"${lin ? ` data-vals='{"size":"${esc(linSize)}"}'` : ''}>${lin ? `Linux x64 \u00b7 deb package (${esc(linSize)})` : 'Linux x64 \u00b7 AppImage &amp; deb'}</p>
+      <p class="note" data-t="${lin ? 'dl.linux.ready' : 'dl.linux.note'}">${lin ? 'Offline desktop bench and local verifier. Ready to install on Ubuntu and Debian.' : 'No Linux binary has been built here yet. Build natively on Ubuntu or Debian.'}</p>
+      <div class="dl-act">${lin ? `<a class="go" href="${esc(lin.href)}" download="${esc(lin.filename)}" data-t="dl.linux.cta">Download deb package</a><span class="note dl-bytes" data-t="bytes" data-vals='{"n":"${lin.bytes.toLocaleString('en-US')}"}'>${lin.bytes.toLocaleString('en-US')} bytes</span>` : '<button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button>'}</div>
     </article>
   </div>
 </section>`,

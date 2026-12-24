@@ -219,7 +219,7 @@ test('Ask answers six examples and refuses six traps from local facts', async ()
   assert.match((await ask.answer('zxcv qwerty', context)).answer, /won’t guess/);
 });
 
-test('Ask with a key: thinking off, 480 tokens, spills discarded, budget respected', async () => {
+test('Ask with a key: thinking off, 300 tokens, low effort, spills discarded, budget respected', async () => {
   const env = { ASK_AI_API_KEY: 'k', ASK_AI_BASE_URL: 'https://upstream.invalid/', ASK_AI_MODEL: 'some-model', ASK_AI_DAILY_BUDGET_USD: '0.002' };
   const sent = [];
   let reply = 'Five seconds, then dark.';
@@ -230,7 +230,8 @@ test('Ask with a key: thinking off, 480 tokens, spills discarded, budget respect
   const ask = new Ask({ env, fetchImpl });
   assert.equal((await ask.answer(EXAMPLES[0], context)).answer, reply);
   assert.deepEqual(sent[0].body.thinking, { type: 'disabled' });
-  assert.equal(sent[0].body.max_tokens, 480);
+  assert.equal(sent[0].body.max_tokens, 300);
+  assert.equal(sent[0].body.reasoning_effort, 'low');
   assert.equal(sent[0].url, 'https://upstream.invalid/chat/completions');
   reply = 'I run on some-model.';
   assert.doesNotMatch((await ask.answer(EXAMPLES[1], context)).answer, /some-model/);

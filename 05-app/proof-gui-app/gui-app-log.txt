@@ -1,0 +1,23 @@
+﻿start 2026-12-23T18:16:17.0062717+07:00
+pre_existing_glancara_processes 0
+exe C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\src-tauri\target\release\glancara-desktop.exe
+size 23142405 mtime 2026-12-23T17:40:13.5667569+07:00
+sha256 8f0577ec250f5c4c34b020f4765b649e59ec7a6e95fda6bd1bac317dc5971d72
+launched pid 19240 at 2026-12-23T18:16:17.3241179+07:00
+restore_try 0 rect 80,60 1280x860
+frame_try 1 rect 80,60 1280x860
+frame 1 C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app-frame1.png size 264673 sha256 5d90aa4f88defe1abdc28a6ac501e64b38f0ceeb78b9404a041f1366910bcb43
+frame_try 2 rect 80,60 1280x860
+frame 2 C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app-frame2.png size 274521 sha256 5677aebb9d82901dda92f79ce30d4d96e88b72e8c427f90d1dd5ef0e47c1ca2d
+frame_try 3 rect 80,60 1280x860
+frame 3 C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app-frame3.png size 280652 sha256 03f238915573c93111047deaef5ed4e5c555c3fbe8e3f795dcdb133fd09fec43
+frame_try 4 rect 80,60 1280x860
+frame 4 C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app-frame4.png size 282279 sha256 c0cb3cc794e7344a22cdc2be483607124e161576e312d25fceba214c63239cd8
+window pid 19240 name glancara-desktop session 2 title [GLANCARA] handle 2491366 rect 80,60 1280x860
+screenshot C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app.png size 277448 1280x860 sha256 1bfb655638a2919f31081813311e3a895972655fbe05e686c5d20bf690a3afda at 2026-12-23T18:16:25.0471974+07:00
+printwindow ok True C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app-printwindow.png size 266564 sha256 8316f1a035b09b28d2dd401772bf94921086e909b74e482241d096c1a2ef5005
+closeMainWindow True
+wait_exit_10s True
+exit_code 0
+leftover_glancara_processes 0
+done 2026-12-23T18:16:27.1682332+07:00

@@ -1,0 +1,736 @@
+﻿start 2026-12-23T18:24:01.2297471+07:00
+pre_existing_glancara_processes 0
+launched pid 11492 at 2026-12-23T18:24:01.3995342+07:00
+window pid 11492 session 2 title [GLANCARA]
+shot 01-before.png size 281935 1280x860 sha256 68525a5a4f26b1259588e59fa6426cbea17859d17700cf44c25cd4d4ef613fdd at 2026-12-23T18:24:05.1270149+07:00
+dump before count 9
+  el [ControlType.Pane] [GLANCARA] rect -32000,-32000 1264x821 offscreen False
+  el [ControlType.Pane] [GLANCARA - Web content] rect -32000,-32000 1264x821 offscreen False
+toggle_before [Fullscreen during look] state On
+toggle_after state On
+invoked [Start 5.0s look] matched [Start 5.0s look] at 2026-12-23T18:24:06.9889591+07:00
+shot 02-ready.png size 288841 1280x860 sha256 6ad2b49df7fe9d21fa08857622b038e55f00ea6bbf419dac9c0c81647f13df66 at 2026-12-23T18:24:09.5577498+07:00
+dump ready count 46
+  el [ControlType.Pane] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Pane] [GLANCARA - Web content] rect 88,91 1264x821 offscreen False
+  el [ControlType.Document] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Group] [GLANCARA] rect 128,109 246x32 offscreen False
+  el [ControlType.Text] [GLANCARA] rect 170,115 100x18 offscreen False
+  el [ControlType.Text] [Offline Bench] rect 288,117 77x15 offscreen False
+  el [ControlType.Group] [Workspace] rect 631,103 453x44 offscreen False
+  el [ControlType.Button] [5.0s Panel] rect 631,103 82x44 offscreen False
+  el [ControlType.Button] [Card Validator] rect 730,103 108x44 offscreen False
+  el [ControlType.Button] [Receipt Verifier] rect 855,103 116x44 offscreen False
+  el [ControlType.Button] [Session Log] rect 988,103 96x44 offscreen False
+  el [ControlType.Group] [Language] rect 1107,105 190x40 offscreen False
+  el [ControlType.Button] [EN] rect 1107,105 39x40 offscreen False
+  el [ControlType.Button] [中文] rect 1147,105 41x40 offscreen False
+  el [ControlType.Button] [한국어] rect 1189,105 52x40 offscreen False
+  el [ControlType.Button] [日本語] rect 1242,105 55x40 offscreen False
+  el [ControlType.Text] [One look. Five seconds. When it cuts to black, write what held.] rect 810,439 310x54 offscreen False
+  el [ControlType.Text] [Leaving or unfocusing the window ends the glance immediately.] rect 759,514 411x17 offscreen False
+  el [ControlType.Button] [Look now] rect 874,552 116x45 offscreen False
+  el [ControlType.Button] [Back] rect 1005,552 51x45 offscreen False
+  el [ControlType.List] [15 panel seats] rect 128,867 1169x22 offscreen False
+  el [ControlType.ListItem] [Seat 1] rect 128,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 2] rect 206,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 3] rect 285,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 4] rect 363,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 5] rect 441,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 6] rect 520,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 7] rect 598,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 8] rect 677,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 9] rect 755,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 10] rect 833,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 11] rect 912,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 12] rect 990,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 13] rect 1069,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 14] rect 1147,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 15] rect 1225,867 72x22 offscreen False
+invoked [Look now] matched [Look now] at 2026-12-23T18:24:10.3920871+07:00
+shot 03-during-look.png size 95728 1280x860 sha256 09cdd73399eecf2cffee60cfcb55a5be5cfdf0a1c455f85b125906499a9f2723 at 2026-12-23T18:24:12.7569363+07:00
+shot 04-recall-form.png size 63059 1280x860 sha256 2b5042adff5eeb5adbccfa3e1a8d5b656417e1a35934831a3ea5fedd87e5cc79 at 2026-12-23T18:24:18.3122339+07:00
+dump recall count 50
+  el [ControlType.Pane] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Pane] [GLANCARA - Web content] rect 88,91 1264x821 offscreen False
+  el [ControlType.Document] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Group] [GLANCARA] rect 128,109 246x32 offscreen False
+  el [ControlType.Text] [GLANCARA] rect 170,115 100x18 offscreen False
+  el [ControlType.Text] [Offline Bench] rect 288,117 77x15 offscreen False
+  el [ControlType.Group] [Workspace] rect 631,103 453x44 offscreen False
+  el [ControlType.Button] [5.0s Panel] rect 631,103 82x44 offscreen False
+  el [ControlType.Button] [Card Validator] rect 730,103 108x44 offscreen False
+  el [ControlType.Button] [Receipt Verifier] rect 855,103 116x44 offscreen False
+  el [ControlType.Button] [Session Log] rect 988,103 96x44 offscreen False
+  el [ControlType.Group] [Language] rect 1107,105 190x40 offscreen False
+  el [ControlType.Button] [EN] rect 1107,105 39x40 offscreen False
+  el [ControlType.Button] [中文] rect 1147,105 41x40 offscreen False
+  el [ControlType.Button] [한국어] rect 1189,105 52x40 offscreen False
+  el [ControlType.Button] [日本語] rect 1242,105 55x40 offscreen False
+  el [ControlType.Text] [Gone. What do you remember?] rect 392,322 641x42 offscreen False
+  el [ControlType.Text] [What is this product or offer?] rect 392,384 186x17 offscreen False
+  el [ControlType.Edit] [What is this product or offer?] rect 392,410 641x50 offscreen False
+  el [ControlType.Text] [Who is it for?] rect 392,480 85x17 offscreen False
+  el [ControlType.Edit] [Who is it for?] rect 392,506 641x50 offscreen False
+  el [ControlType.Text] [What single element stuck with you?] rect 392,576 236x17 offscreen False
+  el [ControlType.Edit] [What single element stuck with you?] rect 392,601 641x50 offscreen False
+  el [ControlType.Button] [Score recall] rect 392,668 133x45 offscreen False
+  el [ControlType.List] [15 panel seats] rect 128,867 1169x22 offscreen False
+  el [ControlType.ListItem] [Seat 1] rect 128,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 2] rect 206,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 3] rect 285,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 4] rect 363,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 5] rect 441,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 6] rect 520,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 7] rect 598,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 8] rect 677,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 9] rect 755,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 10] rect 833,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 11] rect 912,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 12] rect 990,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 13] rect 1069,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 14] rect 1147,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 15] rect 1225,867 72x22 offscreen False
+recall_edits_visible 3
+recall_filled 0 name [What is this product or offer?] value [A cherry drink or fruit product called PLUCK]
+recall_filled 1 name [Who is it for?] value [People who like cherries and sweet drinks]
+recall_filled 2 name [What single element stuck with you?] value [The red cherries and the word PLUCK]
+shot 05-recall-filled.png size 62156 1280x860 sha256 0676f3b10d89d159753f53d4e042d91d476d932b486792f2928064f1ffe99820 at 2026-12-23T18:24:19.9153974+07:00
+invoked [Score recall] matched [Score recall] at 2026-12-23T18:24:20.4538870+07:00
+shot 06-verdict.png size 79413 1280x860 sha256 7ae373a370c601816091b3937a63865a28f7d3c6db9f4d2cb26467d2d16f5dac at 2026-12-23T18:24:23.0190272+07:00
+dump verdict count 72
+  el [ControlType.Pane] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Pane] [GLANCARA - Web content] rect 88,91 1264x821 offscreen False
+  el [ControlType.Document] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Group] [GLANCARA] rect 128,109 246x32 offscreen False
+  el [ControlType.Text] [GLANCARA] rect 170,115 100x18 offscreen False
+  el [ControlType.Text] [Offline Bench] rect 288,117 77x15 offscreen False
+  el [ControlType.Group] [Workspace] rect 631,103 453x44 offscreen False
+  el [ControlType.Button] [5.0s Panel] rect 631,103 82x44 offscreen False
+  el [ControlType.Button] [Card Validator] rect 730,103 108x44 offscreen False
+  el [ControlType.Button] [Receipt Verifier] rect 855,103 116x44 offscreen False
+  el [ControlType.Button] [Session Log] rect 988,103 96x44 offscreen False
+  el [ControlType.Group] [Language] rect 1107,105 190x40 offscreen False
+  el [ControlType.Button] [EN] rect 1107,105 39x40 offscreen False
+  el [ControlType.Button] [中文] rect 1147,105 41x40 offscreen False
+  el [ControlType.Button] [한국어] rect 1189,105 52x40 offscreen False
+  el [ControlType.Button] [日本語] rect 1242,105 55x40 offscreen False
+  el [ControlType.Group] [Rubric verdict Usable answer recorded. Rubric 100 / 100 · Pass threshold 70 Specificity 60 / 60 Distinct fields 15 / 15 Unique detail 15 / 15 Dark timing 10 / 10 (6.8s) Saved to local session log. Demo card truth An order tool for thinly traded markets. It waits, then fills at your price. Intended decider: The falling cherries · Audience: Active traders Example panel misreadings (written by team) “A fruit-catching game for kids” “Some grocery delivery app” “A cocktail bar opening” “Farm-to-door cherries, maybe a subscription” “A slot machine” Run another card Open session log] rect 128,273 1169x489 offscreen False
+  el [ControlType.Text] [Rubric verdict] rect 128,273 570x18 offscreen False
+  el [ControlType.Text] [Usable answer recorded.] rect 128,311 251x26 offscreen False
+  el [ControlType.Text] [Rubric 100 / 100 · Pass threshold 70] rect 128,352 234x17 offscreen False
+  el [ControlType.ListItem] [Specificity] rect 128,395 512x24 offscreen False
+  el [ControlType.Text] [Specificity] rect 128,398 67x17 offscreen False
+  el [ControlType.Text] [60 / 60] rect 653,398 45x17 offscreen False
+  el [ControlType.ListItem] [Distinct fields] rect 128,439 512x23 offscreen False
+  el [ControlType.Text] [Distinct fields] rect 128,442 86x17 offscreen False
+  el [ControlType.Text] [15 / 15] rect 653,442 45x17 offscreen False
+  el [ControlType.ListItem] [Unique detail] rect 128,483 512x23 offscreen False
+  el [ControlType.Text] [Unique detail] rect 128,486 85x17 offscreen False
+  el [ControlType.Text] [15 / 15] rect 653,486 45x17 offscreen False
+  el [ControlType.ListItem] [Dark timing] rect 128,527 470x23 offscreen False
+  el [ControlType.Text] [Dark timing] rect 128,530 73x17 offscreen False
+  el [ControlType.Text] [10 / 10 (6.8s)] rect 611,530 87x17 offscreen False
+  el [ControlType.Text] [Saved to local session log.] rect 128,574 173x17 offscreen False
+  el [ControlType.Text] [Demo card truth] rect 727,273 570x18 offscreen False
+  el [ControlType.Text] [An order tool for thinly traded markets. It waits, then fills at your price.] rect 727,311 381x53 offscreen False
+  el [ControlType.Text] [Intended decider: The falling cherries · Audience: Active traders] rect 727,380 411x17 offscreen False
+  el [ControlType.Text] [Example panel misreadings (written by team)] rect 128,635 1169x18 offscreen False
+  el [ControlType.ListItem] [“A fruit-catching game for kids”] rect 128,668 217x26 offscreen False
+  el [ControlType.ListItem] [“Some grocery delivery app”] rect 368,668 202x26 offscreen False
+  el [ControlType.ListItem] [“A cocktail bar opening”] rect 593,668 167x26 offscreen False
+  el [ControlType.ListItem] [“Farm-to-door cherries, maybe a subscription”] rect 783,668 327x26 offscreen False
+  el [ControlType.ListItem] [“A slot machine”] rect 1133,668 117x26 offscreen False
+  el [ControlType.Button] [Run another card] rect 128,717 172x45 offscreen False
+  el [ControlType.Button] [Open session log] rect 315,717 141x45 offscreen False
+  el [ControlType.List] [15 panel seats] rect 128,867 1169x22 offscreen False
+  el [ControlType.ListItem] [Seat 1] rect 128,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 2] rect 206,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 3] rect 285,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 4] rect 363,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 5] rect 441,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 6] rect 520,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 7] rect 598,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 8] rect 677,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 9] rect 755,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 10] rect 833,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 11] rect 912,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 12] rect 990,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 13] rect 1069,867 71x22 offscreen False
+  el [ControlType.ListItem] [Seat 14] rect 1147,867 72x22 offscreen False
+  el [ControlType.ListItem] [Seat 15] rect 1225,867 72x22 offscreen False
+invoked [Card Validator] matched [Card Validator] at 2026-12-23T18:24:24.0424611+07:00
+shot 07-validator.png size 90265 1280x860 sha256 e2798558adcfdbc64e0d8ae74194271b07c80739830ce211ea4d7a70e96afa1c at 2026-12-23T18:24:26.6052398+07:00
+dump validator count 47
+  el [ControlType.Pane] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Pane] [GLANCARA - Web content] rect 88,91 1264x821 offscreen False
+  el [ControlType.Document] [GLANCARA] rect 88,91 1264x821 offscreen False
+  el [ControlType.Group] [GLANCARA] rect 128,109 246x32 offscreen False
+  el [ControlType.Text] [GLANCARA] rect 170,115 100x18 offscreen False
+  el [ControlType.Text] [Offline Bench] rect 288,117 77x15 offscreen False
+  el [ControlType.Group] [Workspace] rect 631,103 453x44 offscreen False
+  el [ControlType.Button] [5.0s Panel] rect 631,103 82x44 offscreen False
+  el [ControlType.Button] [Card Validator] rect 730,103 108x44 offscreen False
+  el [ControlType.Button] [Receipt Verifier] rect 855,103 116x44 offscreen False
+  el [ControlType.Button] [Session Log] rect 988,103 96x44 offscreen False
+  el [ControlType.Group] [Language] rect 1107,105 190x40 offscreen False
+  el [ControlType.Button] [EN] rect 1107,105 39x40 offscreen False
+  el [ControlType.Button] [中文] rect 1147,105 41x40 offscreen False
+  el [ControlType.Button] [한국어] rect 1189,105 52x40 offscreen False
+  el [ControlType.Button] [日本語] rect 1242,105 55x40 offscreen False
+  el [ControlType.Text] [Offline card intake validator.] rect 128,192 624x50 offscreen False
+  el [ControlType.Text] [Inspect magic-byte headers, file size, pixel bounds, SHA-256 digest, and context rules locally. Nothing is uploaded.] rect 128,256 604x43 offscreen False
+  el [ControlType.Text] [Drop a PNG, JPEG, or WebP card here] rect 317,466 287x18 offscreen False
+  el [ControlType.Text] [Or pick a local file, or paste from clipboard.] rect 324,499 273x17 offscreen False
+  el [ControlType.Button] [Choose image file] rect 384,527 153x45 offscreen False
+  el [ControlType.Text] [Pick or drop an image to run offline checks.] rect 160,750 285x16 offscreen False
+  el [ControlType.Text] [Card category] rect 822,334 93x17 offscreen False
+  el [ControlType.ComboBox] [Card category] rect 822,359 475x44 offscreen False
+  el [ControlType.Text] [What it really is (at least 3 words)] rect 822,423 212x17 offscreen False
+  el [ControlType.Edit] [What it really is (at least 3 words)] rect 822,449 475x50 offscreen False
+  el [ControlType.Text] [Who it is for (at least 1 word)] rect 822,519 182x17 offscreen False
+  el [ControlType.Edit] [Who it is for (at least 1 word)] rect 822,545 475x50 offscreen False
+  el [ControlType.Text] [Element that decides it (at least 1 word)] rect 822,615 255x17 offscreen False
+  el [ControlType.Edit] [Element that decides it (at least 1 word)] rect 822,640 475x50 offscreen False
+  el [ControlType.CheckBox] [I hold rights to this card] rect 822,717 21x21 offscreen False
+  el [ControlType.Text] [I hold rights to this card] rect 856,719 150x17 offscreen False
+  el [ControlType.CheckBox] [Fifteen strangers may view it for 5.0 seconds] rect 822,775 21x21 offscreen False
+  el [ControlType.Text] [Fifteen strangers may view it for 5.0 seconds] rect 856,777 288x17 offscreen False
+  el [ControlType.Button] [Run intake checks] rect 822,823 475x45 offscreen False
+invoked [Choose image file] matched [Choose image file] at 2026-12-23T18:24:27.4243728+07:00
+shot 08-file-dialog.png size 88648 1280x860 sha256 2624978c8c1bcfee266acebc1b2a166d306305133a1b4781935b6c6e6cfa6bf6 at 2026-12-23T18:24:29.9941067+07:00
+file_dialog_typed C:\Users\soeadeboee\Projects\web3\2026-12-23\glancara\05-app\proof-gui-app\gui-app.png
+shot 09-validator-loaded.png size 93013 1280x860 sha256 604aaefa8bea4b63abc72e4bf46f39b45dcfe30670e62f5d3c9f7314e0974261 at 2026-12-23T18:24:36.8982350+07:00
+dump validator-loaded count 193
+  el [ControlType.Window] [Open] rect 88,91 960x540 offscreen False
+  el [ControlType.ToolBar] [Command Module] rect 96,157 944x31 offscreen False
+  el [ControlType.Button] [&Help] rect 1003,159 28x26 offscreen False
+  el [ControlType.CheckBox] [Preview pane] rect 967,159 28x26 offscreen False
+  el [ControlType.SplitButton] [Views] rect 912,159 55x26 offscreen False
+  el [ControlType.Button] [View Slider] rect 939,159 18x26 offscreen False
+  el [ControlType.Button] [Organize] rect 99,159 91x26 offscreen False
+  el [ControlType.Button] [New folder] rect 190,159 88x26 offscreen False
+  el [ControlType.Pane] [Control Host] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Tree View] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Shell Folder View] rect 256,188 784x359 offscreen False
+  el [ControlType.List] [Items View] rect 256,188 784x359 offscreen False
+  el [ControlType.Pane] [Vertical Scroll Bar] rect 1023,188 17x359 offscreen False
+  el [ControlType.Header] [Header] rect 256,188 767x25 offscreen False
+  el [ControlType.SplitButton] [Name] rect 256,188 272x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 512,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Date modified] rect 528,188 144x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 656,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Type] rect 672,188 120x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 776,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Size] rect 792,188 80x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 856,188 15x25 offscreen False
+  el [ControlType.ListItem] [%LOCALAPPDATA%] rect 270,219 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,219 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,219 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,219 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,219 80x22 offscreen False
+  el [ControlType.ListItem] [%userprofile%] rect 270,240 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,240 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,240 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,240 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,240 80x22 offscreen False
+  el [ControlType.ListItem] [0409] rect 270,261 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,261 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,261 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,261 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,261 80x22 offscreen False
+  el [ControlType.ListItem] [1033] rect 270,282 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,282 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,282 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,282 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,282 80x22 offscreen False
+  el [ControlType.ListItem] [AdvancedInstallers] rect 270,303 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,303 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,303 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,303 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,303 80x22 offscreen False
+  el [ControlType.ListItem] [AMD] rect 270,324 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,324 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,324 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,324 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,324 80x22 offscreen False
+  el [ControlType.ListItem] [am-et] rect 270,345 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,345 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,345 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,345 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,345 80x22 offscreen False
+  el [ControlType.ListItem] [AppLocker] rect 270,366 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,366 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,366 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,366 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,366 80x22 offscreen False
+  el [ControlType.ListItem] [appmgmt] rect 270,387 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,387 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,387 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,387 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,387 80x22 offscreen False
+  el [ControlType.ListItem] [appraiser] rect 270,408 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,408 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,408 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,408 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,408 80x22 offscreen False
+  el [ControlType.ListItem] [AppV] rect 270,429 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,429 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,429 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,429 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,429 80x22 offscreen False
+  el [ControlType.ListItem] [ar-SA] rect 270,450 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,450 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,450 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,450 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,450 80x22 offscreen False
+  el [ControlType.ListItem] [bg-BG] rect 270,471 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,471 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,471 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,471 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,471 80x22 offscreen False
+  el [ControlType.ListItem] [Boot] rect 270,492 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,492 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,492 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,492 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,492 80x22 offscreen False
+  el [ControlType.ListItem] [Bthprops] rect 270,513 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,513 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,513 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,513 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,513 80x22 offscreen False
+  el [ControlType.ListItem] [CatRoot] rect 270,534 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,534 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,534 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,534 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,534 80x22 offscreen False
+dump_error validator-loaded Cannot convert value "∞" to type "System.Int32". Error: "Value was either too large or too small for an Int32."
+invoked [Run intake checks] matched [Run intake checks] at 2026-12-23T18:24:38.3842435+07:00
+shot 10-validator-result.png size 91980 1280x860 sha256 638717d4b383a21ccdb36885084cf2267443563484ecda59f6b0d745e872f31c at 2026-12-23T18:24:41.9555061+07:00
+dump validator-result count 193
+  el [ControlType.Window] [Open] rect 88,91 960x540 offscreen False
+  el [ControlType.ToolBar] [Command Module] rect 96,157 944x31 offscreen False
+  el [ControlType.Button] [&Help] rect 1003,159 28x26 offscreen False
+  el [ControlType.CheckBox] [Preview pane] rect 967,159 28x26 offscreen False
+  el [ControlType.SplitButton] [Views] rect 912,159 55x26 offscreen False
+  el [ControlType.Button] [View Slider] rect 939,159 18x26 offscreen False
+  el [ControlType.Button] [Organize] rect 99,159 91x26 offscreen False
+  el [ControlType.Button] [New folder] rect 190,159 88x26 offscreen False
+  el [ControlType.Pane] [Control Host] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Tree View] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Shell Folder View] rect 256,188 784x359 offscreen False
+  el [ControlType.List] [Items View] rect 256,188 784x359 offscreen False
+  el [ControlType.Pane] [Vertical Scroll Bar] rect 1023,188 17x359 offscreen False
+  el [ControlType.Header] [Header] rect 256,188 767x25 offscreen False
+  el [ControlType.SplitButton] [Name] rect 256,188 272x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 512,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Date modified] rect 528,188 144x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 656,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Type] rect 672,188 120x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 776,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Size] rect 792,188 80x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 856,188 15x25 offscreen False
+  el [ControlType.ListItem] [%LOCALAPPDATA%] rect 270,219 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,219 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,219 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,219 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,219 80x22 offscreen False
+  el [ControlType.ListItem] [%userprofile%] rect 270,240 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,240 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,240 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,240 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,240 80x22 offscreen False
+  el [ControlType.ListItem] [0409] rect 270,261 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,261 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,261 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,261 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,261 80x22 offscreen False
+  el [ControlType.ListItem] [1033] rect 270,282 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,282 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,282 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,282 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,282 80x22 offscreen False
+  el [ControlType.ListItem] [AdvancedInstallers] rect 270,303 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,303 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,303 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,303 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,303 80x22 offscreen False
+  el [ControlType.ListItem] [AMD] rect 270,324 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,324 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,324 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,324 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,324 80x22 offscreen False
+  el [ControlType.ListItem] [am-et] rect 270,345 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,345 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,345 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,345 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,345 80x22 offscreen False
+  el [ControlType.ListItem] [AppLocker] rect 270,366 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,366 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,366 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,366 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,366 80x22 offscreen False
+  el [ControlType.ListItem] [appmgmt] rect 270,387 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,387 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,387 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,387 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,387 80x22 offscreen False
+  el [ControlType.ListItem] [appraiser] rect 270,408 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,408 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,408 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,408 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,408 80x22 offscreen False
+  el [ControlType.ListItem] [AppV] rect 270,429 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,429 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,429 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,429 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,429 80x22 offscreen False
+  el [ControlType.ListItem] [ar-SA] rect 270,450 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,450 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,450 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,450 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,450 80x22 offscreen False
+  el [ControlType.ListItem] [bg-BG] rect 270,471 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,471 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,471 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,471 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,471 80x22 offscreen False
+  el [ControlType.ListItem] [Boot] rect 270,492 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,492 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,492 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,492 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,492 80x22 offscreen False
+  el [ControlType.ListItem] [Bthprops] rect 270,513 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,513 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,513 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,513 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,513 80x22 offscreen False
+  el [ControlType.ListItem] [CatRoot] rect 270,534 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,534 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,534 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,534 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,534 80x22 offscreen False
+dump_error validator-result Cannot convert value "∞" to type "System.Int32". Error: "Value was either too large or too small for an Int32."
+invoked [Receipt Verifier] matched [Receipt Verifier] at 2026-12-23T18:24:43.4083735+07:00
+shot 11-verifier.png size 79292 1280x860 sha256 2130ff4d4ac6eb35595e630b4bc0fad2a883583820023ceb3284ddb9720099bb at 2026-12-23T18:24:45.9594983+07:00
+dump verifier count 180
+  el [ControlType.Window] [Open] rect 88,91 960x540 offscreen False
+  el [ControlType.ToolBar] [Command Module] rect 96,157 944x31 offscreen False
+  el [ControlType.Button] [&Help] rect 1003,159 28x26 offscreen False
+  el [ControlType.CheckBox] [Preview pane] rect 967,159 28x26 offscreen False
+  el [ControlType.SplitButton] [Views] rect 912,159 55x26 offscreen False
+  el [ControlType.Button] [View Slider] rect 939,159 18x26 offscreen False
+  el [ControlType.Button] [Organize] rect 99,159 91x26 offscreen False
+  el [ControlType.Button] [New folder] rect 190,159 88x26 offscreen False
+  el [ControlType.Pane] [Control Host] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Tree View] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Shell Folder View] rect 256,188 784x359 offscreen False
+  el [ControlType.List] [Items View] rect 256,188 784x359 offscreen False
+  el [ControlType.Pane] [Vertical Scroll Bar] rect 1023,188 17x359 offscreen False
+  el [ControlType.Header] [Header] rect 256,188 767x25 offscreen False
+  el [ControlType.SplitButton] [Name] rect 256,188 272x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 512,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Date modified] rect 528,188 144x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 656,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Type] rect 672,188 120x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 776,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Size] rect 792,188 80x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 856,188 15x25 offscreen False
+  el [ControlType.ListItem] [%LOCALAPPDATA%] rect 270,219 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,219 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,219 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,219 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,219 80x22 offscreen False
+  el [ControlType.ListItem] [%userprofile%] rect 270,240 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,240 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,240 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,240 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,240 80x22 offscreen False
+  el [ControlType.ListItem] [0409] rect 270,261 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,261 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,261 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,261 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,261 80x22 offscreen False
+  el [ControlType.ListItem] [1033] rect 270,282 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,282 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,282 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,282 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,282 80x22 offscreen False
+  el [ControlType.ListItem] [AdvancedInstallers] rect 270,303 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,303 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,303 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,303 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,303 80x22 offscreen False
+  el [ControlType.ListItem] [AMD] rect 270,324 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,324 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,324 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,324 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,324 80x22 offscreen False
+  el [ControlType.ListItem] [am-et] rect 270,345 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,345 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,345 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,345 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,345 80x22 offscreen False
+  el [ControlType.ListItem] [AppLocker] rect 270,366 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,366 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,366 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,366 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,366 80x22 offscreen False
+  el [ControlType.ListItem] [appmgmt] rect 270,387 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,387 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,387 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,387 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,387 80x22 offscreen False
+  el [ControlType.ListItem] [appraiser] rect 270,408 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,408 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,408 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,408 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,408 80x22 offscreen False
+  el [ControlType.ListItem] [AppV] rect 270,429 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,429 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,429 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,429 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,429 80x22 offscreen False
+  el [ControlType.ListItem] [ar-SA] rect 270,450 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,450 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,450 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,450 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,450 80x22 offscreen False
+  el [ControlType.ListItem] [bg-BG] rect 270,471 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,471 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,471 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,471 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,471 80x22 offscreen False
+  el [ControlType.ListItem] [Boot] rect 270,492 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,492 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,492 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,492 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,492 80x22 offscreen False
+  el [ControlType.ListItem] [Bthprops] rect 270,513 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,513 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,513 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,513 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,513 80x22 offscreen False
+  el [ControlType.ListItem] [CatRoot] rect 270,534 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,534 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,534 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,534 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,534 80x22 offscreen False
+dump_error verifier Cannot convert value "∞" to type "System.Int32". Error: "Value was either too large or too small for an Int32."
+invoked [Load valid sample register] matched [Load valid sample register] at 2026-12-23T18:24:47.4257375+07:00
+shot 12-verifier-valid.png size 92437 1280x860 sha256 c7b84640100089f3d66d849b3e5a7eec5eeda361abee49c02e6f886e9f86a534 at 2026-12-23T18:24:50.9781631+07:00
+dump verifier-valid count 198
+  el [ControlType.Window] [Open] rect 88,91 960x540 offscreen False
+  el [ControlType.ToolBar] [Command Module] rect 96,157 944x31 offscreen False
+  el [ControlType.Button] [&Help] rect 1003,159 28x26 offscreen False
+  el [ControlType.CheckBox] [Preview pane] rect 967,159 28x26 offscreen False
+  el [ControlType.SplitButton] [Views] rect 912,159 55x26 offscreen False
+  el [ControlType.Button] [View Slider] rect 939,159 18x26 offscreen False
+  el [ControlType.Button] [Organize] rect 99,159 91x26 offscreen False
+  el [ControlType.Button] [New folder] rect 190,159 88x26 offscreen False
+  el [ControlType.Pane] [Control Host] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Tree View] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Shell Folder View] rect 256,188 784x359 offscreen False
+  el [ControlType.List] [Items View] rect 256,188 784x359 offscreen False
+  el [ControlType.Pane] [Vertical Scroll Bar] rect 1023,188 17x359 offscreen False
+  el [ControlType.Header] [Header] rect 256,188 767x25 offscreen False
+  el [ControlType.SplitButton] [Name] rect 256,188 272x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 512,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Date modified] rect 528,188 144x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 656,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Type] rect 672,188 120x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 776,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Size] rect 792,188 80x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 856,188 15x25 offscreen False
+  el [ControlType.ListItem] [%LOCALAPPDATA%] rect 270,219 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,219 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,219 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,219 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,219 80x22 offscreen False
+  el [ControlType.ListItem] [%userprofile%] rect 270,240 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,240 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,240 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,240 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,240 80x22 offscreen False
+  el [ControlType.ListItem] [0409] rect 270,261 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,261 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,261 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,261 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,261 80x22 offscreen False
+  el [ControlType.ListItem] [1033] rect 270,282 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,282 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,282 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,282 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,282 80x22 offscreen False
+  el [ControlType.ListItem] [AdvancedInstallers] rect 270,303 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,303 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,303 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,303 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,303 80x22 offscreen False
+  el [ControlType.ListItem] [AMD] rect 270,324 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,324 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,324 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,324 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,324 80x22 offscreen False
+  el [ControlType.ListItem] [am-et] rect 270,345 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,345 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,345 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,345 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,345 80x22 offscreen False
+  el [ControlType.ListItem] [AppLocker] rect 270,366 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,366 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,366 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,366 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,366 80x22 offscreen False
+  el [ControlType.ListItem] [appmgmt] rect 270,387 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,387 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,387 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,387 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,387 80x22 offscreen False
+  el [ControlType.ListItem] [appraiser] rect 270,408 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,408 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,408 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,408 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,408 80x22 offscreen False
+  el [ControlType.ListItem] [AppV] rect 270,429 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,429 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,429 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,429 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,429 80x22 offscreen False
+  el [ControlType.ListItem] [ar-SA] rect 270,450 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,450 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,450 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,450 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,450 80x22 offscreen False
+  el [ControlType.ListItem] [bg-BG] rect 270,471 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,471 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,471 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,471 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,471 80x22 offscreen False
+  el [ControlType.ListItem] [Boot] rect 270,492 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,492 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,492 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,492 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,492 80x22 offscreen False
+  el [ControlType.ListItem] [Bthprops] rect 270,513 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,513 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,513 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,513 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,513 80x22 offscreen False
+  el [ControlType.ListItem] [CatRoot] rect 270,534 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,534 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,534 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,534 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,534 80x22 offscreen False
+dump_error verifier-valid Cannot convert value "∞" to type "System.Int32". Error: "Value was either too large or too small for an Int32."
+invoked [Load tampered sample] matched [Load tampered sample] at 2026-12-23T18:24:52.4457401+07:00
+shot 13-verifier-tampered.png size 88324 1280x860 sha256 8d59d6a0efbbe1a8f0636097a0044301af30ac03ac51a06f565215a878e3b9b5 at 2026-12-23T18:24:55.9998350+07:00
+dump verifier-tampered count 199
+  el [ControlType.Window] [Open] rect 88,91 960x540 offscreen False
+  el [ControlType.ToolBar] [Command Module] rect 96,157 944x31 offscreen False
+  el [ControlType.Button] [&Help] rect 1003,159 28x26 offscreen False
+  el [ControlType.CheckBox] [Preview pane] rect 967,159 28x26 offscreen False
+  el [ControlType.SplitButton] [Views] rect 912,159 55x26 offscreen False
+  el [ControlType.Button] [View Slider] rect 939,159 18x26 offscreen False
+  el [ControlType.Button] [Organize] rect 99,159 91x26 offscreen False
+  el [ControlType.Button] [New folder] rect 190,159 88x26 offscreen False
+  el [ControlType.Pane] [Control Host] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Tree View] rect 96,188 156x359 offscreen False
+  el [ControlType.Pane] [Shell Folder View] rect 256,188 784x359 offscreen False
+  el [ControlType.List] [Items View] rect 256,188 784x359 offscreen False
+  el [ControlType.Pane] [Vertical Scroll Bar] rect 1023,188 17x359 offscreen False
+  el [ControlType.Header] [Header] rect 256,188 767x25 offscreen False
+  el [ControlType.SplitButton] [Name] rect 256,188 272x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 512,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Date modified] rect 528,188 144x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 656,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Type] rect 672,188 120x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 776,188 15x25 offscreen False
+  el [ControlType.SplitButton] [Size] rect 792,188 80x25 offscreen False
+  el [ControlType.Button] [Filter dropdown] rect 856,188 15x25 offscreen False
+  el [ControlType.ListItem] [%LOCALAPPDATA%] rect 270,219 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,219 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,219 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,219 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,219 80x22 offscreen False
+  el [ControlType.ListItem] [%userprofile%] rect 270,240 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,240 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,240 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,240 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,240 80x22 offscreen False
+  el [ControlType.ListItem] [0409] rect 270,261 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,261 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,261 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,261 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,261 80x22 offscreen False
+  el [ControlType.ListItem] [1033] rect 270,282 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,282 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,282 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,282 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,282 80x22 offscreen False
+  el [ControlType.ListItem] [AdvancedInstallers] rect 270,303 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,303 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,303 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,303 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,303 80x22 offscreen False
+  el [ControlType.ListItem] [AMD] rect 270,324 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,324 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,324 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,324 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,324 80x22 offscreen False
+  el [ControlType.ListItem] [am-et] rect 270,345 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,345 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,345 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,345 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,345 80x22 offscreen False
+  el [ControlType.ListItem] [AppLocker] rect 270,366 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,366 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,366 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,366 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,366 80x22 offscreen False
+  el [ControlType.ListItem] [appmgmt] rect 270,387 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,387 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,387 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,387 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,387 80x22 offscreen False
+  el [ControlType.ListItem] [appraiser] rect 270,408 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,408 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,408 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,408 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,408 80x22 offscreen False
+  el [ControlType.ListItem] [AppV] rect 270,429 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,429 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,429 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,429 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,429 80x22 offscreen False
+  el [ControlType.ListItem] [ar-SA] rect 270,450 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,450 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,450 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,450 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,450 80x22 offscreen False
+  el [ControlType.ListItem] [bg-BG] rect 270,471 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,471 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,471 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,471 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,471 80x22 offscreen False
+  el [ControlType.ListItem] [Boot] rect 270,492 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,492 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,492 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,492 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,492 80x22 offscreen False
+  el [ControlType.ListItem] [Bthprops] rect 270,513 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,513 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,513 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,513 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,513 80x22 offscreen False
+  el [ControlType.ListItem] [CatRoot] rect 270,534 598x22 offscreen False
+  el [ControlType.Edit] [Name] rect 292,534 236x22 offscreen False
+  el [ControlType.Edit] [Date modified] rect 528,534 144x22 offscreen False
+  el [ControlType.Edit] [Type] rect 672,534 120x22 offscreen False
+  el [ControlType.Edit] [Size] rect 792,534 80x22 offscreen False
+dump_error verifier-tampered Cannot convert value "∞" to type "System.Int32". Error: "Value was either too large or too small for an Int32."
+closeMainWindow False
+wait_exit_10s False
+forced_stop
+leftover_glancara_processes 0
+done 2026-12-23T18:25:08.9388138+07:00

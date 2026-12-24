@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLANCARA</title>
+</head>
+<body>
+  <header class="top" data-topbar>
+    <div class="brand" aria-label="GLANCARA">
+      <img class="mark" src="/src/assets/glancara-symbol-white.svg" alt="" width="34" height="34" />
+      <span class="brand-name">GLANCARA</span>
+      <span class="tag" data-t="badge.offline">Offline Bench</span>
+    </div>
+
+    <nav class="nav" aria-label="Workspace">
+      <button type="button" class="nav-btn" data-view-btn="panel" aria-current="page" data-t="nav.panel">5.0s Panel</button>
+      <button type="button" class="nav-btn" data-view-btn="validate" data-t="nav.validate">Card Validator</button>
+      <button type="button" class="nav-btn" data-view-btn="verify" data-t="nav.verify">Receipt Verifier</button>
+      <button type="button" class="nav-btn" data-view-btn="logs" data-t="nav.logs">Session Log</button>
+    </nav>
+
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- VIEW 1: 5.0s Panel Session -->
+    <section class="view" data-view="panel">
+      <div class="stage" data-stage data-phase="idle">
+        <canvas class="stage-canvas" data-stage-canvas></canvas>
+
+        <div class="stage-copy">
+          <h1 class="smear" data-smear data-t="panel.title">Five seconds. No second look.</h1>
+          <p data-t="panel.sub">Run a distraction-free 5.0-second panel session locally, type from memory, and score answer usability on the GLANCARA rubric.</p>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <span class="label" data-t="panel.sourceLabel">Card source</span>
+              <div class="pill-row" role="group">
+                <button type="button" class="pill" data-card-pick="pluck" aria-pressed="true" data-t="panel.demoPluck">Demo: PLUCK (Cherry)</button>
+                <button type="button" class="pill" data-card-pick="harbor" aria-pressed="false" data-t="panel.demoHarbor">Demo: HARBOR</button>
+                <button type="button" class="pill" data-card-pick="nightdesk" aria-pressed="false" data-t="panel.demoNightdesk">Demo: nightdesk</button>
+                <button type="button" class="pill" data-panel-import data-t="panel.importCard">Import local card</button>
+                <input type="file" accept="image/png,image/jpeg,image/webp" hidden data-panel-file />
+              </div>
+            </div>
+
+            <div class="row wrap-row">
+              <label class="tick compact-tick">
+                <input type="checkbox" checked data-panel-fs />
+                <span data-t="panel.fullscreen">Fullscreen during look</span>
+              </label>
+              <span class="note" data-seat-label>Seat 1 of 15</span>
+            </div>
+
+            <div class="row">
+              <button type="button" class="go" data-start-session data-t="panel.start">Start 5.0s look</button>
+              <span class="bad" data-panel-error></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot" data-stage-slot></div>
+
+        <div class="timer" data-timer aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44"></circle>
+            <circle class="run" cx="50" cy="50" r="44" pathLength="1"></circle>
+          </svg>
+          <div class="digits"><b>5</b><i>.</i><b>0</b></div>
+        </div>
+
+        <div class="ready" data-ready hidden>
+          <p class="big" data-t="panel.readyLead">One look. Five seconds. When it cuts to black, write what held.</p>
+          <p class="note" data-t="panel.readyNote">Leaving or unfocusing the window ends the glance immediately.</p>
+          <div class="row">
+            <button type="button" class="go" data-begin-look data-t="panel.begin">Look now</button>
+            <button type="button" class="quiet" data-cancel-look data-t="panel.cancel">Back</button>
+          </div>
+        </div>
+
+        <form class="recall" data-recall hidden>
+          <h2 class="recall-lead" data-t="recall.lead">Gone. What do you remember?</h2>
+          <label>
+            <span data-t="recall.whatLabel">What is this product or offer?</span>
+            <input name="what" required autocomplete="off" data-t-ph="recall.whatPh" placeholder="Plain words, e.g. limit order tool for traders" />
+          </label>
+          <label>
+            <span data-t="recall.whoLabel">Who is it for?</span>
+            <input name="who" required autocomplete="off" data-t-ph="recall.whoPh" placeholder="Who would actually use this" />
+          </label>
+          <label>
+            <span data-t="recall.stuckLabel">What single element stuck with you?</span>
+            <input name="stuck" required autocomplete="off" data-t-ph="recall.stuckPh" placeholder="The cherries, headline, number, or color" />
+          </label>
+          <div class="row">
+            <button type="submit" class="go" data-t="recall.submit">Score recall</button>
+            <button type="button" class="quiet" data-exit-fs hidden data-t="panel.exitFs">Exit fullscreen</button>
+            <span class="bad" data-recall-error></span>
+          </div>
+        </form>
+
+        <div class="verdict" data-verdict hidden tabindex="-1">
+          <div class="verdict-you">
+            <h2 data-t="verdict.heading">Rubric verdict</h2>
+            <p class="big" data-verdict-headline></p>
+            <p class="note" data-verdict-sub></p>
+            <dl class="facts compact-facts" data-verdict-parts></dl>
+            <p class="note" data-t="verdict.saved">Saved to local session log.</p>
+          </div>
+          <div class="verdict-truth" data-verdict-demo hidden>
+            <h2 data-t="verdict.demoTruth">Demo card truth</h2>
+            <p class="big" data-demo-truth></p>
+            <p class="note" data-demo-meta></p>
+          </div>
+          <div class="verdict-others" data-verdict-examples-wrap hidden>
+            <h2 data-t="verdict.demoExamples">Example panel misreadings (written by team)</h2>
+            <ul data-demo-examples></ul>
+          </div>
+          <div class="row">
+            <button type="button" class="go" data-run-another data-t="verdict.next">Run another card</button>
+            <button type="button" class="quiet" data-open-log data-t="verdict.openLog">Open session log</button>
+          </div>
+        </div>
+
+        <ol class="seats" data-seats aria-label="15 panel seats"></ol>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Offline Card Intake Validator -->
+    <section class="view page-pad" data-view="validate" hidden>
+      <div class="page-head">
+        <h1 class="smear" data-smear data-t="val.title">Offline card intake validator.</h1>
+        <p data-t="val.sub">Inspect magic-byte headers, file size, pixel bounds, SHA-256 digest, and context rules locally. Nothing is uploaded.</p>
+      </div>
+
+      <div class="intake">
+        <div class="intake-left">
+          <div class="drop" data-val-drop tabindex="0">
+            <canvas data-val-canvas></canvas>
+            <div class="slot" data-val-slot></div>
+            <div class="drop-copy" data-val-copy>
+              <strong data-t="val.dropTitle">Drop a PNG, JPEG, or WebP card here</strong>
+              <span class="note" data-t="val.dropSub">Or pick a local file, or paste from clipboard.</span>
+              <button type="button" class="mini" data-val-pick data-t="val.pickBtn">Choose image file</button>
+            </div>
+            <input type="file" accept="image/png,image/jpeg,image/webp" hidden data-val-file />
+          </div>
+
+          <div class="checklist-card" data-val-report>
+            <div class="row space-between">
+              <span class="status-pill" data-val-badge data-t="val.readyStatus">Pick or drop an image to run offline checks.</span>
+              <button type="button" class="mini" data-val-to-panel hidden data-t="val.sendToPanel">Test in 5.0s panel</button>
+            </div>
+            <p class="mono-hash" data-val-hash></p>
+            <dl class="facts" data-val-checks></dl>
+          </div>
+        </div>
+
+        <form class="intake-form" data-val-form>
+          <label>
+            <span data-t="val.catLabel">Card category</span>
+            <select name="category">
+              <option value="launch" data-t="val.catLaunch">Launch card or banner</option>
+              <option value="thumbnail" data-t="val.catThumb">Video thumbnail</option>
+              <option value="listing" data-t="val.catListing">Product listing</option>
+            </select>
+          </label>
+          <label>
+            <span data-t="val.whatLabel">What it really is (at least 3 words)</span>
+            <input name="what" value="Limit order tool for thinly traded markets" autocomplete="off" />
+          </label>
+          <label>
+            <span data-t="val.whoLabel">Who it is for (at least 1 word)</span>
+            <input name="who" value="Active traders" autocomplete="off" />
+          </label>
+          <label>
+            <span data-t="val.deciderLabel">Element that decides it (at least 1 word)</span>
+            <input name="decider" value="The falling cherries" autocomplete="off" />
+          </label>
+          <label class="tick">
+            <input type="checkbox" name="rights" checked />
+            <span data-t="val.rightsLabel">I hold rights to this card</span>
+          </label>
+          <label class="tick">
+            <input type="checkbox" name="shown" checked />
+            <span data-t="val.shownLabel">Fifteen strangers may view it for 5.0 seconds</span>
+          </label>
+          <button type="submit" class="go" data-t="val.runBtn">Run intake checks</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Offline Receipt / Hash-Chain Verifier -->
+    <section class="view page-pad" data-view="verify" hidden>
+      <div class="page-head">
+        <h1 class="smear" data-smear data-t="ver.title">Offline receipt &amp; ledger verifier.</h1>
+        <p data-t="ver.sub">Import a Monday Receipt register JSON or hash-chained ledger file and recompute every SHA-256 link locally.</p>
+      </div>
+
+      <div class="verify-wrap">
+        <div class="row wrap-row">
+          <button type="button" class="go" data-ver-import data-t="ver.importBtn">Import receipt / ledger JSON</button>
+          <button type="button" class="mini" data-ver-sample-ok data-t="ver.sampleOk">Load valid sample register</button>
+          <button type="button" class="mini" data-ver-sample-bad data-t="ver.sampleBad">Load tampered sample</button>
+          <button type="button" class="mini" data-ver-run data-t="ver.verifyBtn">Verify hash chain</button>
+          <input type="file" accept=".json,.jsonl,application/json" hidden data-ver-file />
+        </div>
+
+        <label class="textarea-label">
+          <span data-t="ver.pasteLabel">Or paste receipt register JSON / ledger JSONL</span>
+          <textarea rows="8" spellcheck="false" data-ver-input></textarea>
+        </label>
+
+        <p class="big smear" data-ver-status data-t="ver.statusIdle">Waiting for receipt or ledger data.</p>
+
+        <div class="links-list" data-ver-links></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Local Session Log & Export -->
+    <section class="view page-pad" data-view="logs" hidden>
+      <div class="page-head">
+        <h1 class="smear" data-smear data-t="log.title">Local session log.</h1>
+        <p data-t="log.sub">Every 5.0-second panel run on this machine is stored locally. Export clean JSON anytime.</p>
+      </div>
+
+      <div class="logs-wrap">
+        <div class="row wrap-row space-between">
+          <span class="note" data-log-count>0 sessions saved locally</span>
+          <div class="row">
+            <button type="button" class="go" data-log-export data-t="log.exportBtn">Export JSON</button>
+            <button type="button" class="mini" data-log-clear data-t="log.clearBtn">Clear log</button>
+            <button type="button" class="mini danger" data-log-confirm hidden data-t="log.confirmClear">Confirm clear?</button>
+            <button type="button" class="quiet" data-log-cancel hidden data-t="log.cancelClear">Keep</button>
+          </div>
+        </div>
+        <p class="note" data-log-feedback></p>
+        <div class="sessions-list" data-log-list></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

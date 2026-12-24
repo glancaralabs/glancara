@@ -15,8 +15,14 @@ const NAV = [
   ['/panel', 'nav.panel', 'Take a seat'],
   ['/receipt', 'nav.receipt', 'Monday Receipt'],
   ['/contracts', 'nav.contracts', 'Contracts'],
+  ['/#download', 'nav.download', 'Desktop'],
   ['/docs', 'nav.docs', 'Docs'],
 ];
+
+const GLYPH_WIN = `<svg class="dl-glyph" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 4.6 11 3.5v7.9H3V4.6Zm9.2-1.3L21 2v9.4h-8.8V3.3ZM3 12.6h8v7.9l-8-1.1v-6.8Zm9.2 0H21V22l-8.8-1.3v-8.1Z"/></svg>`;
+const GLYPH_MAC = `<svg class="dl-glyph" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.2 2.6 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.6.7 2.8.7 1.1 0 1.9-1 2.5-2 .8-1.2 1.1-2.3 1.2-2.4-.1 0-2.2-.9-2.2-3.5ZM14.3 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z"/></svg>`;
+const GLYPH_LINUX = `<svg class="dl-glyph" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.2c-2.6 0-4.2 1.9-4.2 4.7 0 1.4-.3 2.5-1.3 4.1-1.2 1.9-1.9 3.9-1.7 5.8.2 1.5 1.1 2.3 2.1 2.6-.4.5-.6 1.1-.3 1.7.4.6 1.4.8 2.9.6 1-.1 1.6-.5 2-.9h1c.4.4 1 .8 2 .9 1.5.2 2.5 0 2.9-.6.3-.6.1-1.2-.3-1.7 1-.3 1.9-1.1 2.1-2.6.2-1.9-.5-3.9-1.7-5.8-1-1.6-1.3-2.7-1.3-4.1 0-2.8-1.6-4.7-4.2-4.7Zm-1.5 3.4a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Zm3 0a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Zm-1.5 2.1c1 0 1.8.5 1.8 1s-.8.9-1.8.9-1.8-.4-1.8-.9.8-1 1.8-1Zm0 3c1.8 0 3.2 2.1 3.2 4.7 0 2.1-1.4 3.4-3.2 3.4s-3.2-1.3-3.2-3.4c0-2.6 1.4-4.7 3.2-4.7Z"/></svg>`;
+const mib = (bytes) => `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
 
 const seatsRow = (label) => `<ol class="seats" data-seats aria-label="${esc(label)}">${Array.from({ length: SEATS }, () => '<li></li>').join('')}</ol>`;
 
@@ -90,9 +96,12 @@ const answerForm = (prefix) => `<form class="recall" data-recall hidden>
   <p class="note bad" data-error role="alert"></p>
 </form>`;
 
-const home = (ctx) => shell(ctx, {
+const home = (ctx) => {
+  const win = ctx.downloads?.windows;
+  const winSize = win ? mib(win.bytes) : '';
+  return shell(ctx, {
   title: 'GLANCARA: what strangers see in five seconds',
-  desc: 'Show a launch card to fifteen strangers for five seconds, then read what they think they saw, before you publish.',
+  desc: 'Put a launch card in front of fifteen stranger seats for five seconds each, then read what the panelists who took those seats think they saw, before you publish.',
   script: 'home.js',
   cls: 'is-home',
   body: `
@@ -151,14 +160,43 @@ const home = (ctx) => shell(ctx, {
 </div></section>
 
 <section class="doors" data-doors>
-  <a href="/test"><div class="slot" data-door-slot></div><h2 data-smear data-t="door.test.h">I have a card</h2><p data-t="door.test.p">Upload it, seal what it really is, and read what fifteen strangers took it for.</p></a>
+  <a href="/test"><div class="slot" data-door-slot></div><h2 data-smear data-t="door.test.h">I have a card</h2><p data-t="door.test.p">Upload it and seal what it really is. As strangers take the fifteen seats, you read what each of them took it for.</p></a>
   <a href="/panel"><ol class="seats" aria-hidden="true">${Array.from({ length: SEATS }, () => '<li></li>').join('')}</ol><h2 data-smear data-t="door.panel.h">I’m a stranger</h2><p data-t="door.panel.p">Give a card five seconds and three honest lines. Fifteen accepted answers move your own card to the front.</p></a>
+</section>
+
+<section class="download" id="download" data-download>
+  <div class="download-track" aria-hidden="true"><div class="slot" data-download-slot></div></div>
+  <div class="download-head">
+    <h2 data-smear data-t="dl.h">Desktop app</h2>
+    <p class="note" data-t="dl.p">Run the five-second panel offline, validate card files locally, and verify Monday Receipt chains on your machine.</p>
+  </div>
+  <div class="download-grid">
+    <article class="download-card ${win ? 'is-live' : 'is-off'}">
+      <div class="dl-top">${GLYPH_WIN}<h3>Windows</h3></div>
+      <p class="dl-meta" data-t="dl.win.sub"${win ? ` data-vals='{"size":"${esc(winSize)}"}'` : ''}>${win ? `Windows x64 · NSIS installer (${esc(winSize)})` : 'Windows x64 · NSIS installer'}</p>
+      <p class="note" data-t="${win ? 'dl.win.note' : 'dl.win.missing'}">${win ? 'Offline desktop bench and local verifier. Ready to install on Windows 10 and 11.' : 'No Windows installer is present on this server yet.'}</p>
+      <div class="dl-act">${win ? `<a class="go" href="${esc(win.href)}" download="${esc(win.filename)}" data-t="dl.win.cta">Download installer</a><span class="note dl-bytes" data-t="bytes" data-vals='{"n":"${win.bytes.toLocaleString('en-US')}"}'>${win.bytes.toLocaleString('en-US')} bytes</span>` : '<button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button>'}</div>
+    </article>
+    <article class="download-card is-off">
+      <div class="dl-top">${GLYPH_MAC}<h3>macOS</h3></div>
+      <p class="dl-meta" data-t="dl.mac.sub">macOS Universal · Apple Silicon &amp; Intel</p>
+      <p class="note" data-t="dl.mac.note">No macOS binary has been built here yet. Build natively on macOS from source.</p>
+      <div class="dl-act"><button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button></div>
+    </article>
+    <article class="download-card is-off">
+      <div class="dl-top">${GLYPH_LINUX}<h3>Linux</h3></div>
+      <p class="dl-meta" data-t="dl.linux.sub">Linux x64 · AppImage &amp; deb</p>
+      <p class="note" data-t="dl.linux.note">No Linux binary has been built here yet. Build natively on Ubuntu or Debian.</p>
+      <div class="dl-act"><button type="button" class="mini dl-disabled" disabled aria-disabled="true" data-t="dl.unavail">Not built yet</button></div>
+    </article>
+  </div>
 </section>`,
 });
+};
 
 const test = (ctx) => shell(ctx, {
   title: 'Test a card | GLANCARA',
-  desc: 'Upload a launch card, thumbnail or listing and seal what it really is. Fifteen strangers get five seconds with it.',
+  desc: 'Upload a launch card, thumbnail or listing and seal what it really is. Strangers who take a seat get five seconds with it.',
   script: 'submit.js',
   body: `
 <section class="page-head"><div class="head-copy"><h1 data-smear data-t="test.h">Put your card in front of strangers</h1><p data-t="test.p">They see the image and nothing else. Everything you write below stays sealed until all fifteen seats are filled.</p></div>${fig(1)}</section>
@@ -223,10 +261,10 @@ const panel = (ctx) => shell(ctx, {
 
 const receipt = (ctx) => shell(ctx, {
   title: 'Monday Receipt | GLANCARA',
-  desc: 'A weekly public register of sealed cards. Each receipt is hashed and chained to the one before it.',
+  desc: 'The public register of sealed cards. When a week seals cards, its Monday Receipt is hashed and chained to the one before it.',
   script: 'receipt.js',
   body: `
-<section class="page-head"><div class="head-copy"><h1 data-smear data-t="receipt.h">Every Monday, the week is sealed</h1><p data-t="receipt.p">Each receipt holds the hash of every card sealed that week, its hidden context and its answers. It also carries the hash of the receipt before it.</p></div>${fig(1)}</section>
+<section class="page-head"><div class="head-copy"><h1 data-smear data-t="receipt.h">Every Monday, the week is sealed</h1><p data-t="receipt.p">When a week seals cards, its receipt holds the hash of every card sealed that week, its hidden context and its answers, plus the hash of the receipt before it. Until the first card seals, this register is empty and says so.</p></div>${fig(1)}</section>
 <section class="countdown"><p data-t="receipt.next">Next receipt opens in</p><p class="clock" data-clock aria-live="off">–</p><p class="note" data-sealing></p></section>
 <section class="receipts-wrap">${fig(0.13, 'back left')}<div class="receipts" data-receipts aria-live="polite"><p class="note" data-t="loading">Reading the register…</p></div></section>
 <section class="verify">${fig(0.9, 'side')}<h2 data-smear data-t="verify.h">Check the minutes ledger yourself</h2><p data-t="verify.p">Your browser downloads every entry and recomputes the whole chain. Our server is not asked whether it is correct.</p><button type="button" class="go" data-verify data-t="verify.go">Recompute the chain</button><p class="big" data-verify-out role="status"></p></section>`,
@@ -269,9 +307,9 @@ const docs = (ctx) => shell(ctx, {
 <h2 id="circle" data-t="docs.circle.h">Who counts as a stranger</h2><p data-t="docs.circle.p">You cannot sit on your own card. We also refuse a seat to anyone on the owner’s network, anyone who arrived through the owner’s knock link, and anyone who has already looked at the card. Networks are compared as keyed hashes, and we do not store raw addresses. These checks stop the easy cases. A determined person with a second device and connection could still get past them.</p>
 <h2 id="rubric" data-t="docs.rubric.h">Rubric and review</h2><p data-t="docs.rubric.p1">The rubric rates how usable an answer is, from 0 to 100, and it never rates your card. Up to 60 points are for three concrete lines, 15 for lines that differ from each other, 15 for detail and 10 for a plausible typing time. The result is locked the moment the answer arrives.</p><p data-t="docs.rubric.p2">You have two buttons. <strong>Accept</strong> works from ${RUBRIC_PASS} up. <strong>Replace</strong> needs a reason and opens the seat to a new stranger. If you do nothing for 48 hours, answers at ${RUBRIC_PASS} or more are accepted and the rest are replaced.</p>
 <h2 id="minutes" data-t="docs.minutes.h">Minutes</h2><p data-t="docs.minutes.p">An accepted answer earns one minute. Minutes live in an append-only ledger where every entry carries the hash of the one before. ${BUNDLE} minutes move your own card to the front of the queue. One panelist can hold up to ${WALLET_CAP}. Each week has a fixed number of minutes, so seats close when they are used up and reopen on Monday.</p>
-<h2 id="receipt" data-t="docs.receipt.h">Monday Receipt</h2><p data-t="docs.receipt.p1">Each Monday at 00:00 UTC the previous week closes. If any cards were sealed, a receipt opens with this hash:</p><pre><code>sha256(JSON.stringify([opens, prev, ledgerHead, entries]))</code></pre><p data-t="docs.receipt.p2">Each entry holds <code>card</code>, <code>context</code> and <code>answers</code> hashes and the time of sealing.</p>
+<h2 id="receipt" data-t="docs.receipt.h">Monday Receipt</h2><p data-t="docs.receipt.p1">Each Monday at 00:00 UTC the previous week closes. Only if cards were sealed that week does a receipt open, with this hash:</p><pre><code>sha256(JSON.stringify([opens, prev, ledgerHead, entries]))</code></pre><p data-t="docs.receipt.p2">Each entry holds <code>card</code>, <code>context</code> and <code>answers</code> hashes and the time of sealing.</p>
 <h2 id="misread" data-t="docs.misread.h">Misread Card</h2><p data-t="docs.misread.p">Once all ${SEATS} answers are accepted you can print a Misread Card: your card blurred, three answers you pick, and how many of the ${SEATS} you marked as thinking it was something else. Your browser makes the blurred image, so the original is never published. It needs separate consent. Its knock code counts how many people arrived and how many then took part.</p>
-<h2 id="promises" data-t="docs.promises.h">Promises</h2><p data-t="docs.promises.p">We promise what the software does: ${SEATS} answers, sealed context, and a public hash. We do not promise clicks, sales, attention or price. Minutes are credit, with no payout and no refund.</p>
+<h2 id="promises" data-t="docs.promises.h">Promises</h2><p data-t="docs.promises.p">We promise what the software does: ${SEATS} seats, sealed context, and a public hash when a card seals. Answers come from strangers who take those seats; the software cannot promise how fast they arrive. We do not promise clicks, sales, attention or price. Minutes are credit, with no payout and no refund.</p>
 <h2 id="api" data-t="docs.api.h">API</h2><p data-t="docs.api.p">These read-only endpoints are public and return JSON.</p>
 <dl class="api"><div><dt><code>GET /api/health</code></dt><dd data-t="docs.api.health">Site mode and whether the ledger chain is intact.</dd></div><div><dt><code>GET /api/register</code></dt><dd data-t="docs.api.register">Receipts, queue counts and the ledger head.</dd></div><div><dt><code>GET /api/ledger?from=0</code></dt><dd data-t="docs.api.ledger">Ledger entries, 100 at a time.</dd></div><div><dt><code>GET /api/rails</code></dt><dd data-t="docs.api.rails">Live mainnet reads, and the separate testnet check.</dd></div><div><dt><code>POST /api/ask</code></dt><dd data-t="docs.api.ask">Send <code>{"question": "…"}</code> and get an answer of one to three sentences. Limited to 12 a minute.</dd></div></dl>
 </article></div>`,

@@ -1,0 +1,131 @@
+name: Desktop build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "05-app/**"
+      - ".github/workflows/desktop-build.yml"
+
+# Token scope: contents:read is the floor checkout needs; no write
+# scope anywhere, checkout does not persist credentials. Upload/cache
+# actions use the same read-scoped token; nothing here can push/release.
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Windows x64 (MSI + NSIS)
+            os: windows-2025
+            target: x86_64-pc-windows-msvc
+            rust-targets: x86_64-pc-windows-msvc
+            bundles: msi,nsis
+            expect: msi exe
+          - label: macOS universal (DMG + app)
+            os: macos-15
+            target: universal-apple-darwin
+            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
+            bundles: dmg,app
+            expect: dmg app
+          - label: Ubuntu 24.04 x64 (AppImage + deb)
+            os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            rust-targets: x86_64-unknown-linux-gnu
+            bundles: appimage,deb
+            expect: AppImage deb
+    defaults:
+      run:
+        working-directory: 05-app
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # apt versions intentionally unpinned: the ubuntu-24.04 archive drops
+      # superseded package versions, so exact =version pins rot and break
+      # the build. Runner image is pinned (ubuntu-24.04); package set is
+      # fixed below. Revisit only with a snapshot mirror.
+      - name: Install Linux system dependencies
+        if: matrix.os == 'ubuntu-24.04'
+        working-directory: .
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+          cache-dependency-path: 05-app/package-lock.json
+
+      # Rust pinned exactly (was floating stable): 1.100.1 is current stable
+      # 23 Dec 2026; next stable lands 24 Dec 2026 and must not enter this
+      # build unreviewed. Bump deliberately, not by calendar.
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: "1.100.1"
+          targets: ${{ matrix.rust-targets }}
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: 05-app/src-tauri
+
+      - run: npm ci
+
+      - name: Build desktop bundles
+        run: npx --no-install tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+
+      - name: Verify every expected bundle exists
+        shell: bash
+        working-directory: .
+        env:
+          EXPECT: ${{ matrix.expect }}
+          BUNDLE_DIR: 05-app/src-tauri/target/${{ matrix.target }}/release/bundle
+        run: |
+          set -euo pipefail
+          test -d "$BUNDLE_DIR"
+          for ext in $EXPECT; do
+            found="$(find "$BUNDLE_DIR" -name "*.$ext" -print -quit)"
+            if [ -z "$found" ]; then
+              echo "::error::missing expected .$ext bundle under $BUNDLE_DIR"
+              find "$BUNDLE_DIR" -maxdepth 3 -print
+              exit 1
+            fi
+            if [ -f "$found" ] && [ ! -s "$found" ]; then
+              echo "::error::empty bundle file: $found"
+              exit 1
+            fi
+            echo "ok .$ext -> $found"
+          done
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: desktop-${{ matrix.os }}-${{ matrix.target }}
+          path: 05-app/src-tauri/target/${{ matrix.target }}/release/bundle/**
+          if-no-files-found: error
+          retention-days: 14

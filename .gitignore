@@ -8,3 +8,6 @@ data/
 Thumbs.db
 coverage/
 dist/
+05-app/src-tauri/target/
+05-app/dist/
+05-app/installers/

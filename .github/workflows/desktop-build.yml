@@ -34,7 +34,7 @@ jobs:
             bundles: msi,nsis
             expect: msi exe
           - label: macOS universal (DMG + app)
-            os: macos-15
+            os: macos-latest
             target: universal-apple-darwin
             rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
             bundles: dmg,app

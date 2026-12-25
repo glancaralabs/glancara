@@ -2,6 +2,18 @@ name: Desktop build
 
 on:
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: "macOS hosted runner label"
+        required: false
+        default: "macos-26-intel"
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-15-intel
+          - macos-26
+          - macos-15
+          - macos-latest
   push:
     branches: [main]
     paths:
@@ -33,10 +45,11 @@ jobs:
             rust-targets: x86_64-pc-windows-msvc
             bundles: msi,nsis
             expect: msi exe
-          # Use macos-15-intel (supported until Nov 2027) to avoid hosted
-          # macOS arm64 capacity exhaustion while still cross-compiling universal-apple-darwin.
+          # Default to macos-26-intel (avoids retired macos-14) and allow
+          # switching macOS runner pools via workflow_dispatch when hosted
+          # macOS runner capacity fluctuates.
           - label: macOS universal (DMG + app)
-            os: macos-15-intel
+            os: ${{ inputs.macos_runner || 'macos-26-intel' }}
             target: universal-apple-darwin
             rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
             bundles: dmg,app

@@ -33,8 +33,10 @@ jobs:
             rust-targets: x86_64-pc-windows-msvc
             bundles: msi,nsis
             expect: msi exe
+          # Use macos-15-intel (supported until Nov 2027) to avoid hosted
+          # macOS arm64 capacity exhaustion while still cross-compiling universal-apple-darwin.
           - label: macOS universal (DMG + app)
-            os: macos-latest
+            os: macos-15-intel
             target: universal-apple-darwin
             rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
             bundles: dmg,app
